@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>在线报修</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f2f6f9; color: #16222e; min-height: 100vh;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 20px 40px; }
+  .card { background: #fff; border-radius: 20px; padding: 28px 22px; box-shadow: 0 8px 24px rgba(20,50,80,.08); }
+  .tag { display: inline-block; background: #e8f3ee; color: #2e7d32; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
+  h1 { font-size: 26px; margin: 14px 0 10px; letter-spacing: 1px; }
+  p.desc { color: #5a6b7c; font-size: 15px; line-height: 1.7; }
+  .btn { display: block; width: 100%; text-align: center; border: none; border-radius: 14px; font-size: 17px; padding: 16px; cursor: pointer; text-decoration: none; }
+  .btn-main { background: #2e7d32; color: #fff; margin-bottom: 14px; }
+  .btn-call { background: #eef4fb; color: #1f6f9e; }
+  .note { margin-top: 22px; font-size: 13px; color: #8a9aa9; line-height: 1.7; }
+  .code { background: #f2f6f9; border-radius: 10px; padding: 12px; font-size: 12px; color: #44576a; word-break: break-all; margin-top: 10px; line-height: 1.6; }
+  .foot { text-align: center; margin-top: 26px; font-size: 12px; color: #9aa9b6; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="app"></div>
+    <div class="foot">在线报修模板页</div>
+  </div>
+<script>
+  function qs(k) {
+    var p = new URLSearchParams(location.search);
+    return p.get(k) || "";
+  }
+  var formUrl = qs("u");
+  var tel = qs("t");
+  var app = document.getElementById("app");
+
+  if (formUrl) {
+    var h = '' +
+      '<span class="tag">本地上门维修</span>' +
+      '<h1>水电维修在线报修</h1>' +
+      '<p class="desc">留下称呼、电话和问题，提交后师傅会尽快联系您。</p>' +
+      '<a class="btn btn-main" id="go">我要报修 · 留言提交</a>';
+    if (tel) {
+      h += '<a class="btn btn-call" href="tel:' + encodeURIComponent(tel) + '">电话联系 ' + tel + '</a>';
+    }
+    h += '<p class="note">免下载、免注册，填写称呼、电话、地址和问题即可。</p>';
+    app.innerHTML = h;
+    document.getElementById("go").addEventListener("click", function () {
+      window.location.href = formUrl;
+    });
+  } else {
+    app.innerHTML =
+      '<span class="tag">模板页 · 待配置</span>' +
+      '<h1>在线报修模板</h1>' +
+      '<p class="desc">这个页面通过链接参数读取报修表单和电话。把你自己的表单链接、电话拼到地址后面即可：</p>' +
+      '<div class="code">本页地址?u=你的表单链接&t=你的电话</div>' +
+      '<p class="note">示例：https://示例域名/模板落地页.html?u=https%3A%2F%2F你的表单链接&t=13800138000</p>';
+  }
+</script>
+</body>
+</html>
